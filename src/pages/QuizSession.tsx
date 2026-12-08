@@ -7,7 +7,6 @@ import {
   Clock,
   Flag,
   Languages,
-  Volume2,
   XCircle,
   ZoomIn,
   X,
@@ -25,7 +24,6 @@ import type {
 import { t } from '../i18n/translations';
 import { db, recordQuestionResult, toggleBookmark } from '../db/database';
 import { isCesTestCategory } from '../utils/categories';
-import { speakText } from '../utils/speech';
 
 interface QuizSessionProps {
   config: QuizConfig;
@@ -317,15 +315,6 @@ export const QuizSession: React.FC<QuizSessionProps> = ({
             </div>
 
             <div className="flex items-center gap-1.5">
-              {/* Offline TTS Reader */}
-              <button
-                onClick={() => speakText(getText(currentQ.text, qLang), qLang)}
-                title={appLang === 'es' ? 'Escuchar pregunta' : 'Read question aloud'}
-                className="p-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 hover:bg-blue-100 transition"
-              >
-                <Volume2 className="w-4 h-4" />
-              </button>
-
               {/* Individual Question Translator */}
               <button
                 onClick={() => toggleQuestionLang(currentQ.id)}
